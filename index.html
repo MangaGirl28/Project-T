@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Projekt T – Study Space</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 20px;
+      font-family: Arial, sans-serif;
+      background: #f6f1ff;
+      color: #302448;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 16px;
+    }
+
+    button {
+      background: #8d6bc1;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <p>PROJECT T · STUDY SPACE</p>
+
+    <h1>Dein Lernplatz.</h1>
+
+    <p>
+      Ein kleiner Schritt jeden Tag
+      bringt dich deinem Ziel näher.
+    </p>
+
+    <div class="card">
+      <h2>🧪 Chemie</h2>
+      <p>Dein erstes Studienfach.</p>
+    </div>
+
+    <div class="card">
+      <h2>🧠 Lernmodus</h2>
+      <p>Hier trainierst du dein Wissen.</p>
+    </div>
+
+    <div class="card">
+      <h2>Dein erster Lerntag</h2>
+      <p>Dein Fortschritt beginnt hier.</p>
+
+      <button onclick="startLearning()">
+        Lernen starten
+      </button>
+
+      <p id="message"></p>
+    </div>
+
+  </main>
+
+  <script>
+    function startLearning() {
+      document.getElementById("message").textContent =
+        "Deine erste Lerneinheit beginnt! ✨";
+    }
+  </script>
+</body>
+</html>

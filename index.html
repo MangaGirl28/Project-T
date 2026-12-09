@@ -1,95 +1,148 @@
-
 <!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-  <title>Projekt T – Study Space</title>
-
-  <style>
-    body {
-      margin: 0;
-      padding: 30px 20px;
-      font-family: Arial, sans-serif;
-      background: #f6f1ff;
-      color: #302448;
-    }
-
-    .container {
-      max-width: 600px;
-      margin: auto;
-    }
-
-    h1 {
-      font-size: 32px;
-    }
-
-    .card {
-      background: white;
-      padding: 20px;
-      margin: 15px 0;
-      border-radius: 16px;
-    }
-
-    button {
-      background: #8d6bc1;
-      color: white;
-      border: none;
-      padding: 14px 20px;
-      border-radius: 12px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    #message {
-      margin-top: 15px;
-      font-weight: bold;
-    }
-  </style>
+<html lang="de"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Project T — Botanical Science Lab</title>
+<style> @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+:root { --forest: #071b16; --forest-light: #102d24; --green: #b6e2b2; --mint: #78c99b; --cream: #f0f0dc; --muted: #9db5a7; --line: rgba(192, 230, 196, .16); }
+\* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--cream); background: radial-gradient(ellipse at 50% 0%, rgba(52, 112, 78, .23), transparent 55%), var(--forest); font-family: "DM Sans", sans-serif; overflow-x: hidden; }
+button, input { font: inherit; } button { cursor: pointer; }
+.grain { position: fixed; inset: 0; pointer-events: none; opacity: .13; z-index: 20; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
+.screen { position: relative; min-height: 100vh; overflow: hidden; }
+.screen.hidden { display: none; }
+.topline { position: absolute; top: 28px; left: 6vw; right: 6vw; display: flex; align-items: center; justify-content: space-between; z-index: 3; color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--cream); letter-spacing: .2em; }
+.brand-mark { width: 23px; height: 23px; border: 1px solid var(--mint); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); position: relative; }
+.brand-mark::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); top: 8px; left: 8px; }
+/\* INTRO \*/
+#intro { display: grid; place-items: center; min-height: 100svh; isolation: isolate; }
+.intro-glow { position: absolute; width: min(85vw, 850px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(69, 150, 100, .15), transparent 68%); animation: breathe 6s ease-in-out infinite; }
+.intro-content { position: relative; z-index: 2; width: min(90%, 760px); padding: 120px 0 70px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--mint); font: 10px "DM Mono", monospace; letter-spacing: .22em; text-transform: uppercase; }
+.pulse-dot { width: 6px; height: 6px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 14px var(--mint); animation: pulse 2s infinite; }
+h1 { margin: 28px 0 16px; font: 500 clamp(3.2rem, 9vw, 7rem)/.98 "Playfair Display", serif; letter-spacing: -.055em; }
+h1 span { display: block; color: var(--green); font-style: italic; font-weight: 500; }
+.intro-copy { max-width: 430px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.dna-scene { position: relative; width: min(310px, 72vw); height: 155px; margin: 26px auto 28px; filter: drop-shadow(0 0 18px rgba(120, 201, 155, .14)); }
+.dna-scene svg { width: 100%; height: 100%; overflow: visible; }
+.dna-line { fill: none; stroke: var(--mint); stroke-width: 1.5; stroke-dasharray: 6 8; animation: dnaFlow 7s linear infinite; }
+.dna-rung { stroke: rgba(182, 226, 178, .4); stroke-width: 1; animation: rungGlow 3s ease-in-out infinite alternate; }
+.enter-button { display: inline-flex; align-items: center; gap: 18px; padding: 15px 20px 15px 24px; color: var(--forest); background: var(--green); border: 0; border-radius: 2px; font: 11px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; transition: transform .25s, box-shadow .25s, background .25s; }
+.enter-button:hover { transform: translateY(-3px); background: #d3f0c8; box-shadow: 0 0 34px rgba(182, 226, 178, .22); }
+.enter-button span { font-size: 18px; }
+.intro-foot { margin-top: 30px; color: #607d6e; font: 9px "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.particle { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px 2px rgba(120, 201, 155, .5); opacity: 0; animation: floatUp var(--duration, 8s) linear infinite; animation-delay: var(--delay, 0s); }
+/\* DASHBOARD \*/
+#lab { padding: 110px 6vw 70px; animation: reveal .8s ease both; }
+.lab-header { max-width: 1180px; margin: 0 auto 46px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.lab-title { margin: 13px 0 8px; font: 500 clamp(2.4rem, 5vw, 4.5rem)/1 "Playfair Display", serif; letter-spacing: -.04em; }
+.lab-title em { color: var(--green); }
+.lab-subtitle { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.status { display: flex; align-items: center; gap: 9px; color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.lab-layout { max-width: 1180px; margin: auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 22px; align-items: stretch; }
+.panel { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(19, 51, 39, .82), rgba(7, 27, 22, .82)); border-radius: 5px; }
+.panel::before { content: ""; position: absolute; width: 280px; height: 280px; right: -120px; top: -160px; background: radial-gradient(circle, rgba(120, 201, 155, .13), transparent 70%); pointer-events: none; }
+.panel-heading { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+.panel-heading h2 { margin: 0; font: 500 17px "Playfair Display", serif; }
+.micro-label { color: #7e9f8c; font: 9px "DM Mono", monospace; letter-spacing: .13em; text-transform: uppercase; }
+.subject-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px; }
+.subject-card { position: relative; min-height: 150px; padding: 20px; text-align: left; color: var(--cream); border: 1px solid rgba(192, 230, 196, .13); background: rgba(6, 25, 19, .45); border-radius: 3px; overflow: hidden; transition: transform .3s, border-color .3s, background .3s; }
+.subject-card::after { content: ""; position: absolute; width: 110px; height: 110px; right: -55px; bottom: -65px; border: 1px solid rgba(120, 201, 155, .2); border-radius: 50%; box-shadow: 0 0 0 13px rgba(120, 201, 155, .025), 0 0 0 27px rgba(120, 201, 155, .02); transition: transform .5s; }
+.subject-card:hover { transform: translateY(-4px); border-color: rgba(182, 226, 178, .55); background: rgba(28, 67, 48, .6); }
+.subject-card:hover::after { transform: scale(1.35); }
+.subject-symbol { display: block; margin-bottom: 20px; color: var(--mint); font-size: 19px; }
+.subject-name { display: block; margin-bottom: 7px; font: 500 19px "Playfair Display", serif; }
+.subject-meta { color: #7e9f8c; font: 9px "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+.root-panel { min-height: 390px; }
+.root-visual { position: relative; min-height: 310px; padding: 8px 14px 0; }
+.root-visual svg { display: block; width: 100%; height: 290px; overflow: visible; }
+.root-path { fill: none; stroke: #6fae86; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 4 7; opacity: .7; animation: rootFlow 18s linear infinite; }
+.root-path.main { stroke: #b6e2b2; stroke-width: 1.8; opacity: .9; }
+.root-node { fill: var(--forest-light); stroke: var(--mint); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: nodePulse 3.5s ease-in-out infinite; }
+.root-node.new { fill: var(--green); }
+.root-caption { position: absolute; bottom: 14px; left: 24px; color: #7e9f8c; font: 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.learning-list { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 7px; padding: 0 22px 22px; }
+.learning-chip { padding: 7px 10px; color: #c3dbc9; border: 1px solid rgba(182, 226, 178, .2); background: rgba(120, 201, 155, .06); font-size: 11px; border-radius: 2px; animation: chipIn .4s ease both; }
+.empty-note { color: #718d7c; font-size: 12px; line-height: 1.6; }
+.lab-bottom { max-width: 1180px; margin: 18px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #779181; font: 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+.progress-track { width: min(180px, 35vw); height: 2px; background: rgba(182, 226, 178, .15); overflow: hidden; }
+.progress-fill { width: 0%; height: 100%; background: var(--mint); transition: width .6s ease; }
+/\* SUBJECT WINDOW \*/
+.overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(2, 12, 9, .78); backdrop-filter: blur(10px); animation: fadeIn .25s ease both; }
+.overlay.hidden { display: none; }
+.subject-window { width: min(100%, 520px); padding: 28px; border: 1px solid rgba(182, 226, 178, .28); background: #0c241b; box-shadow: 0 25px 100px rgba(0, 0, 0, .35); animation: windowIn .35s ease both; }
+.window-top { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+.window-title { margin: 8px 0 8px; font: 500 32px "Playfair Display", serif; }
+.window-copy { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.close-button { width: 32px; height: 32px; color: var(--muted); border: 1px solid var(--line); background: transparent; font-size: 18px; }
+.close-button:hover { color: var(--cream); border-color: var(--mint); }
+.add-form { display: flex; gap: 8px; margin-top: 24px; }
+.add-form input { min-width: 0; flex: 1; padding: 13px 14px; color: var(--cream); border: 1px solid rgba(182, 226, 178, .2); outline: none; background: rgba(0, 0, 0, .2); font-size: 12px; }
+.add-form input:focus { border-color: var(--mint); }
+.add-form button { padding: 0 16px; color: var(--forest); border: 0; background: var(--green); font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+.window-note { margin-top: 12px; color: #6f8b7b; font-size: 10px; line-height: 1.5; }
+.window-items { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+@keyframes breathe { 0%, 100% { transform: scale(.94); opacity: .7; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes dnaFlow { to { stroke-dashoffset: -140; } } @keyframes rungGlow { from { opacity: .25; } to { opacity: .9; } } @keyframes rootFlow { to { stroke-dashoffset: -160; } } @keyframes nodePulse { 0%, 100% { opacity: .75; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } } @keyframes floatUp { 0% { transform: translate3d(0, 20px, 0) scale(.5); opacity: 0; } 15% { opacity: .8; } 85% { opacity: .4; } 100% { transform: translate3d(var(--drift, 30px), -90vh, 0) scale(1.3); opacity: 0; } } @keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes windowIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } } @keyframes chipIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 850px) { .lab-layout { grid-template-columns: 1fr; } .root-panel { min-height: 0; } .root-visual { min-height: 270px; } .root-visual svg { height: 250px; } }
+@media (max-width: 540px) { .topline { top: 20px; } .topline .micro-label { display: none; } #lab { padding: 95px 5vw 40px; } .lab-header { align-items: start; flex-direction: column; margin-bottom: 28px; } .subject-grid { gap: 8px; padding: 12px; } .subject-card { min-height: 135px; padding: 15px; } .subject-name { font-size: 17px; } .panel-heading { padding: 18px; } .lab-bottom { align-items: start; flex-direction: column; } .progress-track { width: 100%; } .subject-window { padding: 22px; } .add-form { flex-direction: column; } .add-form button { min-height: 42px; } }
+@media (prefers-reduced-motion: reduce) { \*, \*::before, \*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } } </style>
 </head>
+<body> <div class="grain"></div>
+<section id="intro" class="screen"> <div class="topline"> <div class="brand"><span class="brand-mark"></span> PROJECT T</div> <div class="micro-label">Personal research space · 01</div> </div>
+<div class="intro-glow"></div> <div id="particles" aria-hidden="true"></div>
+<main class="intro-content"> <div class="eyebrow"><span class="pulse-dot"></span> Your knowledge is alive</div> <h1>Enter the <span>living lab.</span></h1> <p class="intro-copy"> Ein persönlicher Raum für Medizinische Biotechnologie. Lass deine Lerninhalte wachsen — Schritt für Schritt, Verbindung für Verbindung. </p>
+<div class="dna-scene" aria-hidden="true"> <svg viewBox="0 0 310 155"> <defs> <linearGradient id="dnaGradient" x1="0" x2="1"> <stop offset="0" stop-color="#78c99b" stop-opacity=".2"/> <stop offset=".5" stop-color="#c5efbb"/> <stop offset="1" stop-color="#78c99b" stop-opacity=".2"/> </linearGradient> </defs> <g id="dnaRungs"></g> <path class="dna-line" stroke="url(#dnaGradient)" d="M75 0 C245 38 245 117 75 155"/> <path class="dna-line" d="M235 0 C65 38 65 117 235 155" style="animation-direction:reverse"/> </svg> </div>
 
-<body>
-  <main class="container">
+ Enter lab ↗  Observe · Connect · Understand 
 
-    <p>PROJECT T · STUDY SPACE</p>
+</section>
+<section id="lab" class="screen hidden"> <div class="topline"> <div class="brand"><span class="brand-mark"></span> PROJECT T</div> <div class="micro-label">Botanical science interface</div> </div>
+<header class="lab-header"> <div> <div class="eyebrow"><span class="pulse-dot"></span> Your research space</div> <h1 class="lab-title">Dein Lern-<em>Ökosystem.</em></h1> <div class="lab-subtitle">Jede neue Idee schlägt Wurzeln. Jede Verbindung lässt dein Wissen wachsen.</div> </div> <div class="status">System awake</div> </header>
+<main class="lab-layout"> <section class="panel"> <div class="panel-heading"> <h2>Deine Fachbereiche</h2> <span class="micro-label">01 / Explore</span> </div>
+<div class="subject-grid"> <button class="subject-card" data-subject="Chemie"> <span class="subject-symbol">✳</span> <span class="subject-name">Chemie</span> <span class="subject-meta" data-count="Chemie">0 Lernknoten</span> </button>
 
-    <h1>Dein Lernplatz.</h1>
+ ❋ Biologie 0 Lernknoten 
 
-    <p>
-      Ein kleiner Schritt jeden Tag
-      bringt dich deinem Ziel näher.
-    </p>
+ ⌁ Biostatistik 0 Lernknoten 
 
-    <div class="card">
-      <h2>🧪 Chemie</h2>
-      <p>Dein erstes Studienfach.</p>
-    </div>
+ ⊹ Mikrobiologie 0 Lernknoten   
 
-    <div class="card">
-      <h2>🧠 Lernmodus</h2>
-      <p>Hier trainierst du dein Wissen.</p>
-    </div>
-
-    <div class="card">
-      <h2>Dein erster Lerntag</h2>
-      <p>Dein Fortschritt beginnt hier.</p>
-
-      <button onclick="startLearning()">
-        Lernen starten
-      </button>
-
-      <p id="message"></p>
-    </div>
-
-  </main>
-
-  <script>
-    function startLearning() {
-      document.getElementById("message").textContent =
-        "Deine erste Lerneinheit beginnt! ✨";
-    }
-  </script>
-</body>
-</html>
+<section class="panel root-panel"> <div class="panel-heading"> <h2>Dein Wissensnetz</h2> <span class="micro-label">02 / Grow</span> </div>
+<div class="root-visual"> <svg id="rootSvg" viewBox="0 0 500 300" role="img" aria-label="Animiertes Wurzelnetz deiner Lerninhalte"> <g id="rootPaths"> <path class="root-path main" d="M250 8 C248 55 252 78 250 110 C247 150 210 170 190 210 C177 238 160 260 130 286"/> <path class="root-path main" d="M250 110 C270 150 305 172 322 211 C335 239 356 263 390 286"/> <path class="root-path" d="M250 70 C210 90 170 90 140 126 C112 159 88 164 55 176"/> <path class="root-path" d="M250 85 C292 103 330 101 365 130 C397 156 421 163 454 173"/> <path class="root-path" d="M190 210 C156 206 130 222 104 246 C85 263 66 268 40 270"/> <path class="root-path" d="M322 211 C358 207 382 225 410 245 C433 262 451 267 475 271"/> <path class="root-path" d="M140 126 C150 155 150 174 130 193"/> <path class="root-path" d="M365 130 C350 157 356 177 378 195"/> </g> <g id="rootNodes"> <circle class="root-node" cx="250" cy="18" r="5"/> <circle class="root-node" cx="250" cy="110" r="5" style="animation-delay:.4s"/> <circle class="root-node" cx="190" cy="210" r="4" style="animation-delay:.8s"/> <circle class="root-node" cx="322" cy="211" r="4" style="animation-delay:1.2s"/> <circle class="root-node" cx="140" cy="126" r="4" style="animation-delay:1.6s"/> <circle class="root-node" cx="365" cy="130" r="4" style="animation-delay:2s"/> </g> </svg> <div class="root-caption">Your knowledge, taking root</div> </div>
+<div class="learning-list" id="learningList"> <span class="empty-note">Deine Lernknoten erscheinen hier, sobald du Inhalte hinzufügst.</span> </div> </section> </main>
+<footer class="lab-bottom"> <span id="progressText">0 Lernknoten gewachsen</span> <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div> <span>Keep growing ↗</span> </footer>
+</section>
+<div class="overlay hidden" id="subjectOverlay" role="dialog" aria-modal="true" aria-labelledby="windowTitle"> <section class="subject-window"> <div class="window-top"> <div> <div class="micro-label">Add a new learning node</div> <h2 class="window-title" id="windowTitle">Chemie</h2> </div> <button class="close-button" id="closeWindow" aria-label="Fenster schließen">×</button> </div>
+<p class="window-copy"> Trage ein Thema, eine Vorlesung oder eine Frage ein. Dein Wissensnetz wächst mit jedem neuen Lernknoten. </p>
+<form class="add-form" id="addForm"> <input id="topicInput" type="text" maxlength="100" placeholder="z. B. Säure-Base-Reaktionen" required> <button type="submit">Wachsen lassen ↗</button> </form>
+<div class="window-note">Deine Einträge werden auf diesem Gerät im Browser gespeichert.</div> <div class="window-items" id="windowItems"></div> </section>
+</div>
+<script> const intro = document.getElementById("intro"); const lab = document.getElementById("lab"); const overlay = document.getElementById("subjectOverlay"); const topicInput = document.getElementById("topicInput"); const learningList = document.getElementById("learningList"); const rootNodes = document.getElementById("rootNodes"); const rootPaths = document.getElementById("rootPaths");
+const subjects = \["Chemie", "Biologie", "Biostatistik", "Mikrobiologie"\]; let activeSubject = "Chemie"; let topics = loadTopics();
+function loadTopics() { try { return JSON.parse(localStorage.getItem("projectTTopics")) || {}; } catch { return {}; } }
+function saveTopics() { localStorage.setItem("projectTTopics", JSON.stringify(topics)); }
+function createParticles() { const holder = document.getElementById("particles"); for (let i = 0; i < 38; i++) { const particle = document.createElement("span"); particle.className = "particle"; particle.style.left = Math.random() \* 100 + "%"; particle.style.top = (35 + Math.random() \* 70) + "%"; particle.style.setProperty("--duration", (7 + Math.random() \* 12) + "s"); particle.style.setProperty("--delay", (-Math.random() \* 18) + "s"); particle.style.setProperty("--drift", (Math.random() \* 100 - 50) + "px"); holder.appendChild(particle); } }
+function createDnaRungs() { const group = document.getElementById("dnaRungs"); for (let i = 0; i <= 12; i++) { const y = 8 + i \* 11.5; const t = i / 12; const x1 = 75 + 160 \* (0.5 - 0.5 \* Math.cos(t \* Math.PI \* 2)); const x2 = 235 - 160 \* (0.5 - 0.5 \* Math.cos(t \* Math.PI \* 2)); const line = document.createElementNS("http://www.w3.org/2000/svg", "line"); line.setAttribute("x1", x1); line.setAttribute("y1", y); line.setAttribute("x2", x2); line.setAttribute("y2", y); line.setAttribute("class", "dna-rung"); line.style.animationDelay = (i \* .17) + "s"; group.appendChild(line); } }
+function allTopics() { return subjects.flatMap(subject => (topics\[subject\] || \[\]).map(topic => ({ subject, topic })) ); }
+function updateDashboard() { subjects.forEach(subject => { const count = (topics\[subject\] || \[\]).length; document.querySelector(\`$begin:math:display$data\-count\=\"\$\{subject\}\"$end:math:display$\`).textContent = \`${count} ${count === 1 ? "Lernknoten" : "Lernknoten"}\`; });
+const all = allTopics(); document.getElementById("progressText").textContent = \`${all.length} ${all.length === 1 ? "Lernknoten gewachsen" : "Lernknoten gewachsen"}\`;
+document.getElementById("progressFill").style.width = Math.min(all.length \* 8, 100) + "%";
+learningList.innerHTML = ""; if (!all.length) { const note = document.createElement("span"); note.className = "empty-note"; note.textContent = "Deine Lernknoten erscheinen hier, sobald du Inhalte hinzufügst."; learningList.appendChild(note); } else { all.slice(-12).forEach(item => { const chip = document.createElement("span"); chip.className = "learning-chip"; chip.textContent = item.topic; chip.title = item.subject; learningList.appendChild(chip); }); }
+drawNewRoots(all.length); renderWindowItems(); }
+function drawNewRoots(count) { rootNodes.querySelectorAll(".dynamic-node").forEach(node => node.remove()); rootPaths.querySelectorAll(".dynamic-path").forEach(path => path.remove());
+const positions = \[ \[220, 75\], \[285, 88\], \[165, 155\], \[345, 160\], \[115, 225\], \[390, 225\], \[250, 245\], \[70, 130\], \[430, 135\], \[175, 270\], \[330, 270\], \[250, 45\] \];
+for (let i = 0; i < Math.min(count, positions.length); i++) { const \[x, y\] = positions\[i\]; const path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.setAttribute("class", "root-path dynamic-path"); path.setAttribute("d", \`M250 110 Q${(250 + x) / 2} ${(110 + y) / 2 - 12} ${x} ${y}\`); rootPaths.appendChild(path);
+const node = document.createElementNS("http://www.w3.org/2000/svg", "circle"); node.setAttribute("class", "root-node new dynamic-node"); node.setAttribute("cx", x); node.setAttribute("cy", y); node.setAttribute("r", 4 + (i % 3)); node.style.animationDelay = (i \* .16) + "s"; rootNodes.appendChild(node); } }
+function renderWindowItems() { const holder = document.getElementById("windowItems"); holder.innerHTML = ""; (topics\[activeSubject\] || \[\]).forEach(topic => { const chip = document.createElement("span"); chip.className = "learning-chip"; chip.textContent = topic; holder.appendChild(chip); }); }
+function openSubject(subject) { activeSubject = subject; document.getElementById("windowTitle").textContent = subject; topicInput.value = ""; renderWindowItems(); overlay.classList.remove("hidden"); setTimeout(() => topicInput.focus(), 80); }
+function closeSubject() { overlay.classList.add("hidden"); }
+document.getElementById("enterLab").addEventListener("click", () => { intro.classList.add("hidden"); lab.classList.remove("hidden"); updateDashboard(); });
+document.querySelectorAll(".subject-card").forEach(card => { card.addEventListener("click", () => openSubject(card.dataset.subject)); });
+document.getElementById("closeWindow").addEventListener("click", closeSubject);
+overlay.addEventListener("click", event => { if (event.target === overlay) closeSubject(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") closeSubject(); });
+document.getElementById("addForm").addEventListener("submit", event => { event.preventDefault(); const topic = topicInput.value.trim(); if (!topic) return;
+if (!topics\[activeSubject\]) topics\[activeSubject\] = \[\]; topics\[activeSubject\].push(topic); saveTopics(); topicInput.value = ""; updateDashboard(); topicInput.focus(); });
+createParticles(); createDnaRungs(); updateDashboard(); </script>
+</body> </html> \`\`\`

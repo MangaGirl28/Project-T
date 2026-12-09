@@ -145,4 +145,4 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
 document.getElementById("addForm").addEventListener("submit", event => { event.preventDefault(); const topic = topicInput.value.trim(); if (!topic) return;
 if (!topics\[activeSubject\]) topics\[activeSubject\] = \[\]; topics\[activeSubject\].push(topic); saveTopics(); topicInput.value = ""; updateDashboard(); topicInput.focus(); });
 createParticles(); createDnaRungs(); updateDashboard(); </script>
-</body> </html> \`\`\`
+</body> </html>

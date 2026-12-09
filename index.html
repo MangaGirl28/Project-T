@@ -1,148 +1,941 @@
 <!DOCTYPE html>
-<html lang="de"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Project T — Botanical Science Lab</title>
-<style> @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
-:root { --forest: #071b16; --forest-light: #102d24; --green: #b6e2b2; --mint: #78c99b; --cream: #f0f0dc; --muted: #9db5a7; --line: rgba(192, 230, 196, .16); }
-\* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; color: var(--cream); background: radial-gradient(ellipse at 50% 0%, rgba(52, 112, 78, .23), transparent 55%), var(--forest); font-family: "DM Sans", sans-serif; overflow-x: hidden; }
-button, input { font: inherit; } button { cursor: pointer; }
-.grain { position: fixed; inset: 0; pointer-events: none; opacity: .13; z-index: 20; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
-.screen { position: relative; min-height: 100vh; overflow: hidden; }
-.screen.hidden { display: none; }
-.topline { position: absolute; top: 28px; left: 6vw; right: 6vw; display: flex; align-items: center; justify-content: space-between; z-index: 3; color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--cream); letter-spacing: .2em; }
-.brand-mark { width: 23px; height: 23px; border: 1px solid var(--mint); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); position: relative; }
-.brand-mark::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); top: 8px; left: 8px; }
-/\* INTRO \*/
-#intro { display: grid; place-items: center; min-height: 100svh; isolation: isolate; }
-.intro-glow { position: absolute; width: min(85vw, 850px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(69, 150, 100, .15), transparent 68%); animation: breathe 6s ease-in-out infinite; }
-.intro-content { position: relative; z-index: 2; width: min(90%, 760px); padding: 120px 0 70px; text-align: center; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--mint); font: 10px "DM Mono", monospace; letter-spacing: .22em; text-transform: uppercase; }
-.pulse-dot { width: 6px; height: 6px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 14px var(--mint); animation: pulse 2s infinite; }
-h1 { margin: 28px 0 16px; font: 500 clamp(3.2rem, 9vw, 7rem)/.98 "Playfair Display", serif; letter-spacing: -.055em; }
-h1 span { display: block; color: var(--green); font-style: italic; font-weight: 500; }
-.intro-copy { max-width: 430px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.dna-scene { position: relative; width: min(310px, 72vw); height: 155px; margin: 26px auto 28px; filter: drop-shadow(0 0 18px rgba(120, 201, 155, .14)); }
-.dna-scene svg { width: 100%; height: 100%; overflow: visible; }
-.dna-line { fill: none; stroke: var(--mint); stroke-width: 1.5; stroke-dasharray: 6 8; animation: dnaFlow 7s linear infinite; }
-.dna-rung { stroke: rgba(182, 226, 178, .4); stroke-width: 1; animation: rungGlow 3s ease-in-out infinite alternate; }
-.enter-button { display: inline-flex; align-items: center; gap: 18px; padding: 15px 20px 15px 24px; color: var(--forest); background: var(--green); border: 0; border-radius: 2px; font: 11px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; transition: transform .25s, box-shadow .25s, background .25s; }
-.enter-button:hover { transform: translateY(-3px); background: #d3f0c8; box-shadow: 0 0 34px rgba(182, 226, 178, .22); }
-.enter-button span { font-size: 18px; }
-.intro-foot { margin-top: 30px; color: #607d6e; font: 9px "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
-.particle { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px 2px rgba(120, 201, 155, .5); opacity: 0; animation: floatUp var(--duration, 8s) linear infinite; animation-delay: var(--delay, 0s); }
-/\* DASHBOARD \*/
-#lab { padding: 110px 6vw 70px; animation: reveal .8s ease both; }
-.lab-header { max-width: 1180px; margin: 0 auto 46px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
-.lab-title { margin: 13px 0 8px; font: 500 clamp(2.4rem, 5vw, 4.5rem)/1 "Playfair Display", serif; letter-spacing: -.04em; }
-.lab-title em { color: var(--green); }
-.lab-subtitle { color: var(--muted); font-size: 13px; line-height: 1.7; }
-.status { display: flex; align-items: center; gap: 9px; color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
-.lab-layout { max-width: 1180px; margin: auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 22px; align-items: stretch; }
-.panel { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(19, 51, 39, .82), rgba(7, 27, 22, .82)); border-radius: 5px; }
-.panel::before { content: ""; position: absolute; width: 280px; height: 280px; right: -120px; top: -160px; background: radial-gradient(circle, rgba(120, 201, 155, .13), transparent 70%); pointer-events: none; }
-.panel-heading { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--line); }
-.panel-heading h2 { margin: 0; font: 500 17px "Playfair Display", serif; }
-.micro-label { color: #7e9f8c; font: 9px "DM Mono", monospace; letter-spacing: .13em; text-transform: uppercase; }
-.subject-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 18px; }
-.subject-card { position: relative; min-height: 150px; padding: 20px; text-align: left; color: var(--cream); border: 1px solid rgba(192, 230, 196, .13); background: rgba(6, 25, 19, .45); border-radius: 3px; overflow: hidden; transition: transform .3s, border-color .3s, background .3s; }
-.subject-card::after { content: ""; position: absolute; width: 110px; height: 110px; right: -55px; bottom: -65px; border: 1px solid rgba(120, 201, 155, .2); border-radius: 50%; box-shadow: 0 0 0 13px rgba(120, 201, 155, .025), 0 0 0 27px rgba(120, 201, 155, .02); transition: transform .5s; }
-.subject-card:hover { transform: translateY(-4px); border-color: rgba(182, 226, 178, .55); background: rgba(28, 67, 48, .6); }
-.subject-card:hover::after { transform: scale(1.35); }
-.subject-symbol { display: block; margin-bottom: 20px; color: var(--mint); font-size: 19px; }
-.subject-name { display: block; margin-bottom: 7px; font: 500 19px "Playfair Display", serif; }
-.subject-meta { color: #7e9f8c; font: 9px "DM Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
-.root-panel { min-height: 390px; }
-.root-visual { position: relative; min-height: 310px; padding: 8px 14px 0; }
-.root-visual svg { display: block; width: 100%; height: 290px; overflow: visible; }
-.root-path { fill: none; stroke: #6fae86; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 4 7; opacity: .7; animation: rootFlow 18s linear infinite; }
-.root-path.main { stroke: #b6e2b2; stroke-width: 1.8; opacity: .9; }
-.root-node { fill: var(--forest-light); stroke: var(--mint); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: nodePulse 3.5s ease-in-out infinite; }
-.root-node.new { fill: var(--green); }
-.root-caption { position: absolute; bottom: 14px; left: 24px; color: #7e9f8c; font: 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
-.learning-list { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 7px; padding: 0 22px 22px; }
-.learning-chip { padding: 7px 10px; color: #c3dbc9; border: 1px solid rgba(182, 226, 178, .2); background: rgba(120, 201, 155, .06); font-size: 11px; border-radius: 2px; animation: chipIn .4s ease both; }
-.empty-note { color: #718d7c; font-size: 12px; line-height: 1.6; }
-.lab-bottom { max-width: 1180px; margin: 18px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #779181; font: 9px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
-.progress-track { width: min(180px, 35vw); height: 2px; background: rgba(182, 226, 178, .15); overflow: hidden; }
-.progress-fill { width: 0%; height: 100%; background: var(--mint); transition: width .6s ease; }
-/\* SUBJECT WINDOW \*/
-.overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(2, 12, 9, .78); backdrop-filter: blur(10px); animation: fadeIn .25s ease both; }
-.overlay.hidden { display: none; }
-.subject-window { width: min(100%, 520px); padding: 28px; border: 1px solid rgba(182, 226, 178, .28); background: #0c241b; box-shadow: 0 25px 100px rgba(0, 0, 0, .35); animation: windowIn .35s ease both; }
-.window-top { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
-.window-title { margin: 8px 0 8px; font: 500 32px "Playfair Display", serif; }
-.window-copy { color: var(--muted); font-size: 13px; line-height: 1.7; }
-.close-button { width: 32px; height: 32px; color: var(--muted); border: 1px solid var(--line); background: transparent; font-size: 18px; }
-.close-button:hover { color: var(--cream); border-color: var(--mint); }
-.add-form { display: flex; gap: 8px; margin-top: 24px; }
-.add-form input { min-width: 0; flex: 1; padding: 13px 14px; color: var(--cream); border: 1px solid rgba(182, 226, 178, .2); outline: none; background: rgba(0, 0, 0, .2); font-size: 12px; }
-.add-form input:focus { border-color: var(--mint); }
-.add-form button { padding: 0 16px; color: var(--forest); border: 0; background: var(--green); font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
-.window-note { margin-top: 12px; color: #6f8b7b; font-size: 10px; line-height: 1.5; }
-.window-items { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
-@keyframes breathe { 0%, 100% { transform: scale(.94); opacity: .7; } 50% { transform: scale(1.08); opacity: 1; } }
-@keyframes pulse { 0%, 100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.2); } }
-@keyframes dnaFlow { to { stroke-dashoffset: -140; } } @keyframes rungGlow { from { opacity: .25; } to { opacity: .9; } } @keyframes rootFlow { to { stroke-dashoffset: -160; } } @keyframes nodePulse { 0%, 100% { opacity: .75; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } } @keyframes floatUp { 0% { transform: translate3d(0, 20px, 0) scale(.5); opacity: 0; } 15% { opacity: .8; } 85% { opacity: .4; } 100% { transform: translate3d(var(--drift, 30px), -90vh, 0) scale(1.3); opacity: 0; } } @keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes windowIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } } @keyframes chipIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 850px) { .lab-layout { grid-template-columns: 1fr; } .root-panel { min-height: 0; } .root-visual { min-height: 270px; } .root-visual svg { height: 250px; } }
-@media (max-width: 540px) { .topline { top: 20px; } .topline .micro-label { display: none; } #lab { padding: 95px 5vw 40px; } .lab-header { align-items: start; flex-direction: column; margin-bottom: 28px; } .subject-grid { gap: 8px; padding: 12px; } .subject-card { min-height: 135px; padding: 15px; } .subject-name { font-size: 17px; } .panel-heading { padding: 18px; } .lab-bottom { align-items: start; flex-direction: column; } .progress-track { width: 100%; } .subject-window { padding: 22px; } .add-form { flex-direction: column; } .add-form button { min-height: 42px; } }
-@media (prefers-reduced-motion: reduce) { \*, \*::before, \*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } } </style>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project T — The Living Lab</title>
+
+  <style>
+    :root {
+      --bg: #07130f;
+      --panel: rgba(18, 39, 29, 0.78);
+      --panel-light: rgba(28, 57, 42, 0.72);
+      --green: #b7f5c5;
+      --mint: #78dca0;
+      --muted: #a4b9aa;
+      --line: rgba(183, 245, 197, 0.18);
+      --cream: #f0f5e9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 18% 15%, rgba(35, 100, 65, 0.28), transparent 40%),
+        radial-gradient(ellipse at 85% 80%, rgba(25, 82, 61, 0.2), transparent 45%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      width: 42vw;
+      height: 42vw;
+      min-width: 280px;
+      min-height: 280px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .ambient::before {
+      top: -12%;
+      left: -10%;
+      background: #58e68a;
+    }
+
+    .ambient::after {
+      right: -12%;
+      bottom: -15%;
+      background: #238d68;
+      animation-delay: -7s;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-inner {
+      width: min(100%, 960px);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(12, 31, 22, 0.55);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8cf6a6;
+      box-shadow: 0 0 14px #8cf6a6;
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      margin: 26px 0 12px;
+      font-size: clamp(52px, 10vw, 112px);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+      font-weight: 650;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.06em;
+    }
+
+    .intro-copy {
+      max-width: 560px;
+      margin: 24px auto 30px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.8;
+    }
+
+    .enter-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      min-width: 190px;
+      padding: 16px 21px;
+      border: 1px solid rgba(183, 245, 197, 0.55);
+      border-radius: 999px;
+      color: #07130f;
+      background: var(--green);
+      font-weight: 700;
+      box-shadow: 0 0 35px rgba(120, 220, 160, 0.18);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .enter-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 48px rgba(120, 220, 160, 0.35);
+    }
+
+    .enter-button span {
+      font-size: 20px;
+    }
+
+    .intro-note {
+      margin-top: 16px;
+      color: #789182;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .root-art {
+      position: absolute;
+      width: min(850px, 100vw);
+      height: 510px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -42%);
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .root-art path {
+      fill: none;
+      stroke: #70d994;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+      stroke-dasharray: 6 9;
+      animation: root-flow 24s linear infinite;
+    }
+
+    .root-art circle {
+      fill: #b7f5c5;
+      filter: drop-shadow(0 0 8px #8cf6a6);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .dashboard {
+      display: none;
+      min-height: 100vh;
+      padding: 30px clamp(18px, 5vw, 72px) 70px;
+      animation: reveal 700ms ease both;
+    }
+
+    .dashboard.visible {
+      display: block;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--cream);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--green);
+      background: var(--panel);
+      font-size: 21px;
+    }
+
+    .topbar-note {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding: clamp(45px, 8vw, 92px) 0 42px;
+    }
+
+    .section-label {
+      color: var(--mint);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 12px 0;
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1.03;
+      letter-spacing: -0.06em;
+      font-weight: 600;
+    }
+
+    .hero h2 em {
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 510px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .system-status {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--green);
+      background: var(--panel);
+      font-size: 12px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 12px 0 20px;
+    }
+
+    .section-heading h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .add-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 15px;
+      color: var(--green);
+      background: rgba(18, 39, 29, 0.8);
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .add-button:hover {
+      background: rgba(45, 89, 61, 0.7);
+      border-color: rgba(183, 245, 197, 0.5);
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .subject-card {
+      position: relative;
+      min-height: 245px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      text-align: left;
+      color: var(--cream);
+      background: linear-gradient(145deg, rgba(28, 57, 42, 0.88), rgba(11, 28, 20, 0.82));
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(183, 245, 197, 0.55);
+      background: linear-gradient(145deg, rgba(37, 75, 53, 0.95), rgba(11, 28, 20, 0.9));
+    }
+
+    .subject-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -80px;
+      bottom: -90px;
+      border: 1px solid rgba(183, 245, 197, 0.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 18px rgba(183, 245, 197, 0.025), 0 0 0 38px rgba(183, 245, 197, 0.02);
+      transition: transform 500ms ease;
+    }
+
+    .subject-card:hover::after {
+      transform: scale(1.3);
+    }
+
+    .subject-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 26px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--green);
+      background: rgba(7, 19, 15, 0.35);
+      font-size: 24px;
+    }
+
+    .subject-card h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .subject-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 22px;
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    .card-arrow {
+      font-size: 20px;
+      transition: transform 180ms ease;
+    }
+
+    .subject-card:hover .card-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .info-panel {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel);
+    }
+
+    .info-panel h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .info-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .root-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 18px;
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    .root-line span {
+      display: block;
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(183, 245, 197, 0.6), transparent);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(1, 8, 5, 0.78);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(100%, 420px);
+      padding: 26px;
+      border: 1px solid rgba(183, 245, 197, 0.28);
+      border-radius: 24px;
+      background: #10251a;
+      box-shadow: 0 24px 100px rgba(0, 0, 0, 0.45);
+      animation: reveal 220ms ease both;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .close-button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--cream);
+      background: transparent;
+      font-size: 20px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .modal label {
+      display: block;
+      margin: 20px 0 8px;
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      color: var(--cream);
+      background: rgba(3, 14, 8, 0.55);
+    }
+
+    .modal input:focus {
+      border-color: rgba(183, 245, 197, 0.65);
+    }
+
+    .modal-submit {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      color: #07130f;
+      background: var(--green);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      max-width: calc(100vw - 40px);
+      padding: 13px 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--green);
+      background: #10251a;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(50px, 35px) scale(1.18); }
+    }
+
+    @keyframes root-flow {
+      to { stroke-dashoffset: -300; }
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .intro {
+        padding: 32px 18px;
+      }
+
+      .root-art {
+        width: 130vw;
+        opacity: 0.22;
+      }
+
+      .topbar-note {
+        display: none;
+      }
+
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .subject-card {
+        min-height: 210px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body> <div class="grain"></div>
-<section id="intro" class="screen"> <div class="topline"> <div class="brand"><span class="brand-mark"></span> PROJECT T</div> <div class="micro-label">Personal research space · 01</div> </div>
-<div class="intro-glow"></div> <div id="particles" aria-hidden="true"></div>
-<main class="intro-content"> <div class="eyebrow"><span class="pulse-dot"></span> Your knowledge is alive</div> <h1>Enter the <span>living lab.</span></h1> <p class="intro-copy"> Ein persönlicher Raum für Medizinische Biotechnologie. Lass deine Lerninhalte wachsen — Schritt für Schritt, Verbindung für Verbindung. </p>
-<div class="dna-scene" aria-hidden="true"> <svg viewBox="0 0 310 155"> <defs> <linearGradient id="dnaGradient" x1="0" x2="1"> <stop offset="0" stop-color="#78c99b" stop-opacity=".2"/> <stop offset=".5" stop-color="#c5efbb"/> <stop offset="1" stop-color="#78c99b" stop-opacity=".2"/> </linearGradient> </defs> <g id="dnaRungs"></g> <path class="dna-line" stroke="url(#dnaGradient)" d="M75 0 C245 38 245 117 75 155"/> <path class="dna-line" d="M235 0 C65 38 65 117 235 155" style="animation-direction:reverse"/> </svg> </div>
 
- Enter lab ↗  Observe · Connect · Understand 
+<body>
+  <div class="ambient" aria-hidden="true"></div>
 
-</section>
-<section id="lab" class="screen hidden"> <div class="topline"> <div class="brand"><span class="brand-mark"></span> PROJECT T</div> <div class="micro-label">Botanical science interface</div> </div>
-<header class="lab-header"> <div> <div class="eyebrow"><span class="pulse-dot"></span> Your research space</div> <h1 class="lab-title">Dein Lern-<em>Ökosystem.</em></h1> <div class="lab-subtitle">Jede neue Idee schlägt Wurzeln. Jede Verbindung lässt dein Wissen wachsen.</div> </div> <div class="status">System awake</div> </header>
-<main class="lab-layout"> <section class="panel"> <div class="panel-heading"> <h2>Deine Fachbereiche</h2> <span class="micro-label">01 / Explore</span> </div>
-<div class="subject-grid"> <button class="subject-card" data-subject="Chemie"> <span class="subject-symbol">✳</span> <span class="subject-name">Chemie</span> <span class="subject-meta" data-count="Chemie">0 Lernknoten</span> </button>
+  <main class="page">
+    <section class="intro" id="intro">
+      <svg class="root-art" viewBox="0 0 900 520" aria-hidden="true">
+        <path d="M450 520 C450 420 450 370 450 280 C450 200 400 150 330 90"></path>
+        <path d="M450 390 C390 350 330 330 250 340 C180 350 140 300 110 250"></path>
+        <path d="M450 330 C520 300 580 250 620 180 C660 110 720 110 790 80"></path>
+        <path d="M450 460 C520 420 590 410 670 430 C740 450 790 410 830 360"></path>
+        <path d="M330 90 C300 60 290 35 300 10"></path>
+        <path d="M330 90 C360 55 400 45 430 25"></path>
+        <path d="M250 340 C220 390 180 410 130 415"></path>
+        <path d="M250 340 C230 300 220 270 230 230"></path>
+        <path d="M620 180 C600 130 610 90 650 55"></path>
+        <path d="M620 180 C680 190 720 170 750 140"></path>
+        <path d="M670 430 C650 470 660 490 690 510"></path>
+        <path d="M670 430 C720 400 750 390 790 400"></path>
+        <circle cx="300" cy="10" r="3"></circle>
+        <circle cx="430" cy="25" r="3"></circle>
+        <circle cx="110" cy="250" r="3"></circle>
+        <circle cx="130" cy="415" r="3"></circle>
+        <circle cx="230" cy="230" r="3"></circle>
+        <circle cx="650" cy="55" r="3"></circle>
+        <circle cx="750" cy="140" r="3"></circle>
+        <circle cx="690" cy="510" r="3"></circle>
+        <circle cx="830" cy="360" r="3"></circle>
+      </svg>
 
- ❋ Biologie 0 Lernknoten 
+      <div class="intro-inner">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          Personal knowledge ecosystem
+        </div>
 
- ⌁ Biostatistik 0 Lernknoten 
+        <h1>Project <span>T.</span></h1>
 
- ⊹ Mikrobiologie 0 Lernknoten   
+        <p class="intro-copy">
+          A living space for curious minds.<br>
+          Grow your knowledge, one connection at a time.
+        </p>
 
-<section class="panel root-panel"> <div class="panel-heading"> <h2>Dein Wissensnetz</h2> <span class="micro-label">02 / Grow</span> </div>
-<div class="root-visual"> <svg id="rootSvg" viewBox="0 0 500 300" role="img" aria-label="Animiertes Wurzelnetz deiner Lerninhalte"> <g id="rootPaths"> <path class="root-path main" d="M250 8 C248 55 252 78 250 110 C247 150 210 170 190 210 C177 238 160 260 130 286"/> <path class="root-path main" d="M250 110 C270 150 305 172 322 211 C335 239 356 263 390 286"/> <path class="root-path" d="M250 70 C210 90 170 90 140 126 C112 159 88 164 55 176"/> <path class="root-path" d="M250 85 C292 103 330 101 365 130 C397 156 421 163 454 173"/> <path class="root-path" d="M190 210 C156 206 130 222 104 246 C85 263 66 268 40 270"/> <path class="root-path" d="M322 211 C358 207 382 225 410 245 C433 262 451 267 475 271"/> <path class="root-path" d="M140 126 C150 155 150 174 130 193"/> <path class="root-path" d="M365 130 C350 157 356 177 378 195"/> </g> <g id="rootNodes"> <circle class="root-node" cx="250" cy="18" r="5"/> <circle class="root-node" cx="250" cy="110" r="5" style="animation-delay:.4s"/> <circle class="root-node" cx="190" cy="210" r="4" style="animation-delay:.8s"/> <circle class="root-node" cx="322" cy="211" r="4" style="animation-delay:1.2s"/> <circle class="root-node" cx="140" cy="126" r="4" style="animation-delay:1.6s"/> <circle class="root-node" cx="365" cy="130" r="4" style="animation-delay:2s"/> </g> </svg> <div class="root-caption">Your knowledge, taking root</div> </div>
-<div class="learning-list" id="learningList"> <span class="empty-note">Deine Lernknoten erscheinen hier, sobald du Inhalte hinzufügst.</span> </div> </section> </main>
-<footer class="lab-bottom"> <span id="progressText">0 Lernknoten gewachsen</span> <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div> <span>Keep growing ↗</span> </footer>
-</section>
-<div class="overlay hidden" id="subjectOverlay" role="dialog" aria-modal="true" aria-labelledby="windowTitle"> <section class="subject-window"> <div class="window-top"> <div> <div class="micro-label">Add a new learning node</div> <h2 class="window-title" id="windowTitle">Chemie</h2> </div> <button class="close-button" id="closeWindow" aria-label="Fenster schließen">×</button> </div>
-<p class="window-copy"> Trage ein Thema, eine Vorlesung oder eine Frage ein. Dein Wissensnetz wächst mit jedem neuen Lernknoten. </p>
-<form class="add-form" id="addForm"> <input id="topicInput" type="text" maxlength="100" placeholder="z. B. Säure-Base-Reaktionen" required> <button type="submit">Wachsen lassen ↗</button> </form>
-<div class="window-note">Deine Einträge werden auf diesem Gerät im Browser gespeichert.</div> <div class="window-items" id="windowItems"></div> </section>
-</div>
-<script> const intro = document.getElementById("intro"); const lab = document.getElementById("lab"); const overlay = document.getElementById("subjectOverlay"); const topicInput = document.getElementById("topicInput"); const learningList = document.getElementById("learningList"); const rootNodes = document.getElementById("rootNodes"); const rootPaths = document.getElementById("rootPaths");
-const subjects = \["Chemie", "Biologie", "Biostatistik", "Mikrobiologie"\]; let activeSubject = "Chemie"; let topics = loadTopics();
-function loadTopics() { try { return JSON.parse(localStorage.getItem("projectTTopics")) || {}; } catch { return {}; } }
-function saveTopics() { localStorage.setItem("projectTTopics", JSON.stringify(topics)); }
-function createParticles() { const holder = document.getElementById("particles"); for (let i = 0; i < 38; i++) { const particle = document.createElement("span"); particle.className = "particle"; particle.style.left = Math.random() \* 100 + "%"; particle.style.top = (35 + Math.random() \* 70) + "%"; particle.style.setProperty("--duration", (7 + Math.random() \* 12) + "s"); particle.style.setProperty("--delay", (-Math.random() \* 18) + "s"); particle.style.setProperty("--drift", (Math.random() \* 100 - 50) + "px"); holder.appendChild(particle); } }
-function createDnaRungs() { const group = document.getElementById("dnaRungs"); for (let i = 0; i <= 12; i++) { const y = 8 + i \* 11.5; const t = i / 12; const x1 = 75 + 160 \* (0.5 - 0.5 \* Math.cos(t \* Math.PI \* 2)); const x2 = 235 - 160 \* (0.5 - 0.5 \* Math.cos(t \* Math.PI \* 2)); const line = document.createElementNS("http://www.w3.org/2000/svg", "line"); line.setAttribute("x1", x1); line.setAttribute("y1", y); line.setAttribute("x2", x2); line.setAttribute("y2", y); line.setAttribute("class", "dna-rung"); line.style.animationDelay = (i \* .17) + "s"; group.appendChild(line); } }
-function allTopics() { return subjects.flatMap(subject => (topics\[subject\] || \[\]).map(topic => ({ subject, topic })) ); }
-function updateDashboard() { subjects.forEach(subject => { const count = (topics\[subject\] || \[\]).length; document.querySelector(\`$begin:math:display$data\-count\=\"\$\{subject\}\"$end:math:display$\`).textContent = \`${count} ${count === 1 ? "Lernknoten" : "Lernknoten"}\`; });
-const all = allTopics(); document.getElementById("progressText").textContent = \`${all.length} ${all.length === 1 ? "Lernknoten gewachsen" : "Lernknoten gewachsen"}\`;
-document.getElementById("progressFill").style.width = Math.min(all.length \* 8, 100) + "%";
-learningList.innerHTML = ""; if (!all.length) { const note = document.createElement("span"); note.className = "empty-note"; note.textContent = "Deine Lernknoten erscheinen hier, sobald du Inhalte hinzufügst."; learningList.appendChild(note); } else { all.slice(-12).forEach(item => { const chip = document.createElement("span"); chip.className = "learning-chip"; chip.textContent = item.topic; chip.title = item.subject; learningList.appendChild(chip); }); }
-drawNewRoots(all.length); renderWindowItems(); }
-function drawNewRoots(count) { rootNodes.querySelectorAll(".dynamic-node").forEach(node => node.remove()); rootPaths.querySelectorAll(".dynamic-path").forEach(path => path.remove());
-const positions = \[ \[220, 75\], \[285, 88\], \[165, 155\], \[345, 160\], \[115, 225\], \[390, 225\], \[250, 245\], \[70, 130\], \[430, 135\], \[175, 270\], \[330, 270\], \[250, 45\] \];
-for (let i = 0; i < Math.min(count, positions.length); i++) { const \[x, y\] = positions\[i\]; const path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.setAttribute("class", "root-path dynamic-path"); path.setAttribute("d", \`M250 110 Q${(250 + x) / 2} ${(110 + y) / 2 - 12} ${x} ${y}\`); rootPaths.appendChild(path);
-const node = document.createElementNS("http://www.w3.org/2000/svg", "circle"); node.setAttribute("class", "root-node new dynamic-node"); node.setAttribute("cx", x); node.setAttribute("cy", y); node.setAttribute("r", 4 + (i % 3)); node.style.animationDelay = (i \* .16) + "s"; rootNodes.appendChild(node); } }
-function renderWindowItems() { const holder = document.getElementById("windowItems"); holder.innerHTML = ""; (topics\[activeSubject\] || \[\]).forEach(topic => { const chip = document.createElement("span"); chip.className = "learning-chip"; chip.textContent = topic; holder.appendChild(chip); }); }
-function openSubject(subject) { activeSubject = subject; document.getElementById("windowTitle").textContent = subject; topicInput.value = ""; renderWindowItems(); overlay.classList.remove("hidden"); setTimeout(() => topicInput.focus(), 80); }
-function closeSubject() { overlay.classList.add("hidden"); }
-document.getElementById("enterLab").addEventListener("click", () => { intro.classList.add("hidden"); lab.classList.remove("hidden"); updateDashboard(); });
-document.querySelectorAll(".subject-card").forEach(card => { card.addEventListener("click", () => openSubject(card.dataset.subject)); });
-document.getElementById("closeWindow").addEventListener("click", closeSubject);
-overlay.addEventListener("click", event => { if (event.target === overlay) closeSubject(); });
-document.addEventListener("keydown", event => { if (event.key === "Escape") closeSubject(); });
-document.getElementById("addForm").addEventListener("submit", event => { event.preventDefault(); const topic = topicInput.value.trim(); if (!topic) return;
-if (!topics\[activeSubject\]) topics\[activeSubject\] = \[\]; topics\[activeSubject\].push(topic); saveTopics(); topicInput.value = ""; updateDashboard(); topicInput.focus(); });
-createParticles(); createDnaRungs(); updateDashboard(); </script>
-</body> </html>
+        <button class="enter-button" id="enterLab" type="button">
+          Enter the lab <span aria-hidden="true">↗</span>
+        </button>
+
+        <div class="intro-note">YOUR MIND IS THE ECOSYSTEM</div>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">✳</div>
+          <span>PROJECT T.</span>
+        </div>
+        <div class="topbar-note">The living knowledge lab</div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="section-label">Your learning ecosystem</div>
+          <h2>Let knowledge<br><em>take root.</em></h2>
+          <p>
+            Deine Lernwelt wächst mit jedem Thema, das du erkundest.
+            Wähle ein Fach und beginne, Verbindungen zu entdecken.
+          </p>
+        </div>
+
+        <div class="system-status">
+          <span class="status-dot"></span>
+          Ecosystem online
+        </div>
+      </section>
+
+      <section aria-labelledby="subjectsTitle">
+        <div class="section-heading">
+          <div>
+            <h3 id="subjectsTitle">Deine Wissensgebiete</h3>
+            <p>Wähle ein Fach, um deinen Lernbereich zu öffnen.</p>
+          </div>
+          <button class="add-button" id="addSubject" type="button">＋ Neues Fach</button>
+        </div>
+
+        <div class="subject-grid" id="subjectGrid">
+          <button class="subject-card" type="button" data-subject="Chemie">
+            <span class="subject-icon">⚗</span>
+            <h4>Chemie</h4>
+            <p>Stoffe, Reaktionen und die kleinen Bausteine unserer Welt.</p>
+            <span class="card-footer"><span>Explore subject</span><span class="card-arrow">↗</span></span>
+          </button>
+
+          <button class="subject-card" type="button" data-subject="Biologie">
+            <span class="subject-icon">❋</span>
+            <h4>Biologie</h4>
+            <p>Lebende Systeme, Zellen und die Muster des Lebens.</p>
+            <span class="card-footer"><span>Explore subject</span><span class="card-arrow">↗</span></span>
+          </button>
+
+          <button class="subject-card" type="button" data-subject="Biostatistik">
+            <span class="subject-icon">⌁</span>
+            <h4>Biostatistik</h4>
+            <p>Daten verstehen, Muster erkennen und Ergebnisse prüfen.</p>
+            <span class="card-footer"><span>Explore subject</span><span class="card-arrow">↗</span></span>
+          </button>
+
+          <button class="subject-card" type="button" data-subject="Mikrobiologie">
+            <span class="subject-icon">⟡</span>
+            <h4>Mikrobiologie</h4>
+            <p>Die unsichtbare Welt der Mikroorganismen entdecken.</p>
+            <span class="card-footer"><span>Explore subject</span><span class="card-arrow">↗</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="info-panel">
+          <h3>Root system</h3>
+          <p>
+            Jedes neue Thema ist eine Wurzel. Mit der Zeit entstehen
+            Verbindungen zwischen deinen Fächern und deinem Wissen.
+          </p>
+          <div class="root-line">Knowledge grows here <span></span> ✦</div>
+        </div>
+
+        <div class="info-panel">
+          <h3>One step at a time</h3>
+          <p>
+            Starte mit einem Fach, füge deine Lerninhalte hinzu und
+            entwickle deinen persönlichen Wissensgarten.
+          </p>
+          <div class="root-line">Curiosity is the seed <span></span> ✦</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">Neues Fach anlegen</h3>
+        <button class="close-button" id="closeModal" type="button" aria-label="Schließen">×</button>
+      </div>
+      <p>Gib deinem neuen Wissensgebiet einen Namen. Es erscheint anschließend als Karte in deinem Lab.</p>
+      <form id="subjectForm">
+        <label for="subjectName">Name des Fachs</label>
+        <input id="subjectName" name="subjectName" type="text" maxlength="40" placeholder="z. B. Zellbiologie" required>
+        <button class="modal-submit" type="submit">Fach hinzufügen</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const enterButton = document.getElementById("enterLab");
+    const intro = document.getElementById("intro");
+    const dashboard = document.getElementById("dashboard");
+    const addButton = document.getElementById("addSubject");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalButton = document.getElementById("closeModal");
+    const subjectForm = document.getElementById("subjectForm");
+    const subjectNameInput = document.getElementById("subjectName");
+    const subjectGrid = document.getElementById("subjectGrid");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      window.clearTimeout(showToast.timeoutId);
+      showToast.timeoutId = window.setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    enterButton.addEventListener("click", function () {
+      intro.style.display = "none";
+      dashboard.classList.add("visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    addButton.addEventListener("click", function () {
+      modalBackdrop.classList.add("open");
+      subjectNameInput.focus();
+    });
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      subjectForm.reset();
+    }
+
+    closeModalButton.addEventListener("click", closeModal);
+
+    modalBackdrop.addEventListener("click", function (event) {
+      if (event.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    function createSubjectCard(subjectName) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "subject-card";
+      card.setAttribute("data-subject", subjectName);
+
+      const icon = document.createElement("span");
+      icon.className = "subject-icon";
+      icon.textContent = "✧";
+
+      const title = document.createElement("h4");
+      title.textContent = subjectName;
+
+      const description = document.createElement("p");
+      description.textContent = "Dein neuer Lernbereich ist bereit, mit Wissen gefüllt zu werden.";
+
+      const footer = document.createElement("span");
+      footer.className = "card-footer";
+
+      const footerText = document.createElement("span");
+      footerText.textContent = "Explore subject";
+
+      const arrow = document.createElement("span");
+      arrow.className = "card-arrow";
+      arrow.textContent = "↗";
+
+      footer.appendChild(footerText);
+      footer.appendChild(arrow);
+      card.appendChild(icon);
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(footer);
+
+      return card;
+    }
+
+    subjectForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const subjectName = subjectNameInput.value.trim();
+
+      if (!subjectName) {
+        subjectNameInput.focus();
+        return;
+      }
+
+      const existingSubjects = subjectGrid.querySelectorAll("[data-subject]");
+      let alreadyExists = false;
+
+      existingSubjects.forEach(function (card) {
+        if (card.getAttribute("data-subject").toLowerCase() === subjectName.toLowerCase()) {
+          alreadyExists = true;
+        }
+      });
+
+      if (alreadyExists) {
+        showToast("Dieses Fach gibt es bereits.");
+        return;
+      }
+
+      subjectGrid.appendChild(createSubjectCard(subjectName));
+      closeModal();
+      showToast(subjectName + " wurde deinem Lab hinzugefügt.");
+    });
+
+    subjectGrid.addEventListener("click", function (event) {
+      const card = event.target.closest("[data-subject]");
+
+      if (!card) {
+        return;
+      }
+
+      const subjectName = card.getAttribute("data-subject");
+      showToast(subjectName + " — dein Lernbereich ist bereit.");
+    });
+  </script>
+</body>
+</html>
